@@ -7,6 +7,7 @@
       body {
         margin: 0;
         background-color: black;
+        /* Giúp ẩn thanh cuộn nếu có */
         overflow: hidden;
         display: flex;
         flex-direction: column;
@@ -14,16 +15,23 @@
         justify-content: center;
         height: 100vh;
       }
+
       canvas {
-        border: 1px solid #333;
+        /* Đã loại bỏ dòng border ở đây */
+        display: block;
       }
+
       .footer {
-        color: gray;
-        font-family: Arial;
+        color: #ffb6c1; /* Màu hồng nhạt cho tone-sur-tone */
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
         font-style: italic;
         margin-top: 20px;
-        font-size: 18px;
+        font-size: 20px;
+        /* Ẩn dòng chữ lúc đầu */
+        opacity: 0;
+        transition: opacity 2s ease-in-out;
       }
+
       #heart-image {
         position: absolute;
         top: 45%;
@@ -41,14 +49,17 @@
     </style>
   </head>
   <body>
+    <img id="heart-image" src="https://via.placeholder.com/200" alt="" />
+
     <canvas id="heartCanvas"></canvas>
-    <img id="heart-image" src="anh_cua_toi.jpg" alt="Album ảnh" />
-    <div class="footer">Album dành riêng cho bạn ❤️</div>
+
+    <div class="footer" id="myFooter">Anh yêu Em</div>
 
     <script>
       const canvas = document.getElementById("heartCanvas");
       const ctx = canvas.getContext("2d");
       const img = document.getElementById("heart-image");
+      const footer = document.getElementById("myFooter");
 
       canvas.width = 600;
       canvas.height = 600;
@@ -61,7 +72,8 @@
       function draw() {
         if (i < totalPoints) {
           let angle = i * 0.1;
-          // Công thức toán học trái tim từ code Python của bạn
+
+          // Công thức toán học tạo hình trái tim
           let x = 15 * Math.pow(Math.sin(angle), 3) * 15;
           let y =
             -(
@@ -74,6 +86,8 @@
           ctx.beginPath();
           ctx.moveTo(centerX, centerY);
           ctx.lineTo(centerX + x, centerY + y);
+
+          // Màu sắc xen kẽ hồng và trắng
           ctx.strokeStyle = i % 2 === 0 ? "#f73487" : "white";
           ctx.lineWidth = 1;
           ctx.stroke();
@@ -81,11 +95,13 @@
           i++;
           requestAnimationFrame(draw);
         } else {
-          // Sau khi vẽ xong thì hiện ảnh
+          // Sau khi vẽ xong, hiện ảnh và dòng chữ mượt mà
           img.style.opacity = "1";
+          footer.style.opacity = "1";
         }
       }
 
+      // Bắt đầu chạy hiệu ứng
       draw();
     </script>
   </body>
