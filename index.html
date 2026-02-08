@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Trái Tim Dành Cho Bạn</title>
+    <style>
+      body {
+        margin: 0;
+        background-color: black;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+      }
+      canvas {
+        border: 1px solid #333;
+      }
+      .footer {
+        color: gray;
+        font-family: Arial;
+        font-style: italic;
+        margin-top: 20px;
+        font-size: 18px;
+      }
+      #heart-image {
+        position: absolute;
+        top: 45%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 200px;
+        height: 200px;
+        clip-path: path(
+          "M100,30 C100,30 90,0 50,0 C20,0 0,25 0,50 C0,100 100,160 100,160 C100,160 200,100 200,50 C200,25 180,0 150,0 C110,0 100,30 100,30 Z"
+        );
+        object-fit: cover;
+        opacity: 0;
+        transition: opacity 2s;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="heartCanvas"></canvas>
+    <img id="heart-image" src="anh_cua_toi.jpg" alt="Album ảnh" />
+    <div class="footer">Album dành riêng cho bạn ❤️</div>
+
+    <script>
+      const canvas = document.getElementById("heartCanvas");
+      const ctx = canvas.getContext("2d");
+      const img = document.getElementById("heart-image");
+
+      canvas.width = 600;
+      canvas.height = 600;
+
+      let i = 1;
+      const totalPoints = 800;
+      const centerX = canvas.width / 2;
+      const centerY = canvas.height / 2;
+
+      function draw() {
+        if (i < totalPoints) {
+          let angle = i * 0.1;
+          // Công thức toán học trái tim từ code Python của bạn
+          let x = 15 * Math.pow(Math.sin(angle), 3) * 15;
+          let y =
+            -(
+              12 * Math.cos(angle) -
+              5 * Math.cos(2 * angle) -
+              2 * Math.cos(3 * angle) -
+              Math.cos(4 * angle)
+            ) * 15;
+
+          ctx.beginPath();
+          ctx.moveTo(centerX, centerY);
+          ctx.lineTo(centerX + x, centerY + y);
+          ctx.strokeStyle = i % 2 === 0 ? "#f73487" : "white";
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          i++;
+          requestAnimationFrame(draw);
+        } else {
+          // Sau khi vẽ xong thì hiện ảnh
+          img.style.opacity = "1";
+        }
+      }
+
+      draw();
+    </script>
+  </body>
+</html>
